@@ -1,0 +1,47 @@
+
+name: Create Roblox Story Video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'story.json'
+      - 'render.py'
+      - 'requirements.txt'
+      - '.github/workflows/render.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get project files
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+
+      - name: Render video
+        run: |
+          python render.py
+
+      - name: Save finished video
+        uses: actions/upload-artifact@v4
+        with:
+          name: roblox-story-video
+          path: output/video.mp4
+          if-no-files-found: error
