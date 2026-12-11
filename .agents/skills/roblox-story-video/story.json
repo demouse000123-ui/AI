@@ -1,0 +1,21 @@
+
+{
+  "scenes": [
+    {
+      "title": "The New Kid",
+      "narration": "Nobody in this town knew who the new kid really was."
+    },
+    {
+      "title": "A Strange Secret",
+      "narration": "But every night, something strange happened inside his house."
+    },
+    {
+      "title": "The Discovery",
+      "narration": "One day, his best friend discovered the truth."
+    },
+    {
+      "title": "The Twist",
+      "narration": "The new kid was actually the richest person in the entire town."
+    }
+  ]
+}
